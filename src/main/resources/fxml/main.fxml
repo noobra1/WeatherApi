@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.controller.MainController">
+
+    <!-- TOP: Search bar + Theme + Status -->
+    <top>
+        <HBox alignment="CENTER" spacing="10" BorderPane.alignment="CENTER" styleClass="toolbar">
+            <children>
+                <TextField fx:id="cityField" promptText="Enter city name..." />
+                <Button fx:id="searchButton" text="Search" />
+                <Button fx:id="toggleThemeButton" text="Theme" />
+                <Label fx:id="statusLabel" text="Ready." />
+            </children>
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+        </HBox>
+    </top>
+
+    <!-- CENTER: Current Weather card -->
+
+    <center>
+        <VBox alignment="CENTER" spacing="8" styleClass="card current-card">
+            <children>
+                <Label fx:id="cityLabel" text="City, Country" style="-fx-font-size: 20;" />
+                <Label fx:id="timeLabel" text="Local Time" />
+                <ImageView fx:id="weatherIcon" fitHeight="100" fitWidth="100" />
+                <Label fx:id="temperatureLabel" text="—°C" style="-fx-font-size: 30;" />
+                <Label fx:id="feelsLikeLabel" text="Feels like —°C" />
+                <Label fx:id="conditionLabel" text="Condition: —" />
+            </children>
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        </VBox>
+    </center>
+
+    <!-- RIGHT: Extra info -->
+    <right>
+        <VBox spacing="6" styleClass="card side-card">
+            <children>
+                <Label fx:id="humidityLabel" text="Humidity: —" />
+                <Label fx:id="cloudLabel" text="Cloud: —" />
+                <Label fx:id="precipLabel" text="Precipitation: —" />
+                <Label fx:id="aqiLabel" text="AQI: —" />
+            </children>
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+        </VBox>
+    </right>
+
+    <!-- BOTTOM: Forecast & History -->
+    <bottom>
+        <TabPane fx:id="tabPane">
+            <tabs>
+                <Tab text="3-Day Forecast" closable="false">
+                    <content>
+                        <HBox alignment="CENTER" spacing="24" styleClass="forecast-row">
+                            <children>
+                                <VBox alignment="CENTER" spacing="6" styleClass="mini-card">
+                                    <children>
+                                        <Label fx:id="day1Label" text="Day 1"/>
+                                        <Label fx:id="day1TempLabel" text="—°C"/>
+                                    </children>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="6" styleClass="mini-card">
+                                    <children>
+                                        <Label fx:id="day2Label" text="Day 2"/>
+                                        <Label fx:id="day2TempLabel" text="—°C"/>
+                                    </children>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="6" styleClass="mini-card">
+                                    <children>
+                                        <Label fx:id="day3Label" text="Day 3"/>
+                                        <Label fx:id="day3TempLabel" text="—°C"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                        </HBox>
+                    </content>
+                </Tab>
+
+                <Tab text="Last 7 Days" closable="false">
+                    <content>
+                        <ScrollPane fitToWidth="true" fitToHeight="true">
+                            <content>
+                                <VBox fx:id="historyBox" alignment="TOP_CENTER" spacing="8" styleClass="history-box"/>
+                            </content>
+                            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                        </ScrollPane>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </bottom>
+
+</BorderPane>
